@@ -221,7 +221,7 @@ void t_import_data_window::update_grid_data(void)
 	get_separators(list_separator, decimal_separator);
 
 	if (file_name != "")
-		data.from_tabular_file_no_conversion(file_name.utf8_str(), list_separator);
+		data.from_tabular_file_no_conversion(file_name.utf8_str(), list_separator, 0);
 	else
 		if (data_as_string && *data_as_string != "")
 			data.from_tab_separated_string_no_conversion(data_as_string->utf8_str(),
