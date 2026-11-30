@@ -209,7 +209,6 @@ void t_main_window::set_enable_constants(double constants_probability,
 			sc_num_constants->Enable(false);
 			tc_min_interval_constants->Enable(false);
 			tc_max_interval_constants->Enable(false);
-			cb_evolve_constants->Enable(false);
 			cb_evolve_constants_outside_initial_interval->Enable(false);
 			tc_stddev->Enable(false);
 
@@ -225,7 +224,6 @@ void t_main_window::set_enable_constants(double constants_probability,
 			sc_num_constants->Enable(true);
 			tc_min_interval_constants->Enable(true);
 			tc_max_interval_constants->Enable(true);
-			cb_evolve_constants->Enable(true);
 			tc_stddev->Enable(true);
 			cb_evolve_constants_outside_initial_interval->Enable(true);
 		}
@@ -235,7 +233,6 @@ void t_main_window::set_enable_constants(double constants_probability,
 		tc_min_interval_constants->Enable(false);
 		tc_max_interval_constants->Enable(false);
 		rb_constants_type->Enable(false);
-		cb_evolve_constants->Enable(false);
 		tc_stddev->Enable(false);
 		lv_constants->Enable(false);
 		b_delete_constant->Enable(false);
@@ -274,15 +271,8 @@ void t_main_window::set_constants_to_UI(double constants_probability,
 	}
 	
 	rb_constants_type->SetSelection(mep_constants->get_constants_type());
-	cb_evolve_constants->SetValue(mep_constants->get_constants_can_evolve());
 
-	if (!cb_evolve_constants->IsChecked()) {
-		cb_evolve_constants_outside_initial_interval->Enable(false);
-		cb_evolve_constants_outside_initial_interval->SetValue(false);
-	}
-	else {
-		cb_evolve_constants_outside_initial_interval->SetValue(mep_constants->get_constants_can_evolve_outside_initial_interval());
-	}
+	cb_evolve_constants_outside_initial_interval->SetValue(mep_constants->get_constants_can_evolve_outside_initial_interval());
 
 	set_enable_constants(constants_probability, mep_constants);
 }

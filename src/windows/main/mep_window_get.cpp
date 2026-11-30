@@ -163,13 +163,7 @@ bool t_main_window::get_constants_from_UI(t_mep_constants* mep_constants,
 		}
 
 	mep_constants->set_constants_type(rb_constants_type->GetSelection());
-	mep_constants->set_constants_can_evolve(cb_evolve_constants->IsChecked());
-	if (!cb_evolve_constants->IsChecked()) {
-		mep_constants->set_constants_can_evolve_outside_initial_interval(false);
-	}
-	else {
-		mep_constants->set_constants_can_evolve_outside_initial_interval(cb_evolve_constants_outside_initial_interval->IsChecked());
-	}
+	mep_constants->set_constants_can_evolve_outside_initial_interval(cb_evolve_constants_outside_initial_interval->IsChecked());
 	
 	mep_constants->set_data_type_no_update(data_type);
 

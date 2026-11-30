@@ -35,26 +35,6 @@ void t_main_window::on_operator_clicked(wxCommandEvent&)
 	wxWindow::SetCursor(wxNullCursor);
 }
 //---------------------------------------------------------------------
-void t_main_window::on_evolve_constants_clicked(wxCommandEvent&)
-{
-	wxWindow::SetCursor(wxCURSOR_WAIT);
-
-	clear_results();
-	if (!cb_evolve_constants->IsChecked()) {
-		cb_evolve_constants_outside_initial_interval->Enable(false);
-		cb_evolve_constants_outside_initial_interval->SetValue(false);
-	}
-	else {
-		cb_evolve_constants_outside_initial_interval->Enable(true);
-	}
-
-	b_save_project->Enable(true);
-	//st_project_name->SetForegroundColour(wxColour(0x0000FF));
-	//st_project_name->Refresh();
-
-	wxWindow::SetCursor(wxNullCursor);
-}
-//---------------------------------------------------------------------
 void t_main_window::on_change_value_spin_ctrl(wxSpinEvent&)
 {
 	wxWindow::SetCursor(wxCURSOR_WAIT);

@@ -339,10 +339,6 @@ void t_main_window::create_params_ui(void)
 	tc_max_interval_constants->Bind(wxEVT_TEXT, &t_main_window::on_change_param_value, this);
 	tc_max_interval_constants->SetToolTip("Max value a constant can have initially");
 
-	cb_evolve_constants = new wxCheckBox(sbs_automatically_constants->GetStaticBox(), -1, "May evolve");
-	cb_evolve_constants->Bind(wxEVT_CHECKBOX, &t_main_window::on_evolve_constants_clicked, this);
-	cb_evolve_constants->SetToolTip("Constants may evolve (can be modified) during training");
-
 	cb_evolve_constants_outside_initial_interval = new wxCheckBox(sbs_automatically_constants->GetStaticBox(), -1, "Evolve outside initial interval");
 	cb_evolve_constants_outside_initial_interval->Bind(wxEVT_CHECKBOX, &t_main_window::on_operator_clicked, this);
 	cb_evolve_constants_outside_initial_interval->SetToolTip("Constants may have values outside initial interval");
@@ -361,7 +357,6 @@ void t_main_window::create_params_ui(void)
 	sbs_automatically_constants->Add(st_max_interval_constants, 0, wxTOP, 5);
 	sbs_automatically_constants->Add(tc_max_interval_constants, 0, wxEXPAND, 0);
 
-	sbs_automatically_constants->Add(cb_evolve_constants, 0, wxTOP, 5);
 	sbs_automatically_constants->Add(cb_evolve_constants_outside_initial_interval, 0, wxTOP, 5);
 	sbs_automatically_constants->Add(st_stddev, 0, wxTOP, 5);
 	sbs_automatically_constants->Add(tc_stddev, 0, wxBOTTOM|wxEXPAND, 5);

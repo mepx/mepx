@@ -153,7 +153,6 @@ private:
 	wxButton *b_add_constant;
 	wxButton *b_delete_constant;
 
-	wxCheckBox *cb_evolve_constants;
 	wxStaticText *st_stddev;
 	wxTextCtrl *tc_stddev;
 
@@ -278,7 +277,6 @@ private:
 	void on_stats_row_change(wxListEvent& event);
 	
 	void on_operator_clicked(wxCommandEvent& event);
-	void on_evolve_constants_clicked(wxCommandEvent& event);
 
 	void on_paint_chart_evolution(wxPaintEvent & evt);
 	void on_paint_chart_output_target(wxPaintEvent& evt);
