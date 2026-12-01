@@ -97,7 +97,7 @@ bool t_MEPX::OnInit()
 		f_about_window = new t_about_window(f_main_window, "About", wxPoint(50, 50), wxSize(450, 340));
 		f_scale_limits_window = new t_scale_limits_window(f_main_window, "Interval", wxPoint(50, 50), wxSize(450, 340));
 		f_replace_symbol_window = new t_replace_symbol_window(f_main_window, "Replace values", wxPoint(50, 50), wxSize(450, 340));
-		f_import_data_window = new t_import_data_window(f_main_window, "Import data settings", wxPoint(50, 50), wxSize(550, 340));
+		f_import_data_window = new t_import_data_window(f_main_window, "Import data", wxPoint(50, 50), wxSize(550, 340));
 		f_decimal_separator_selector_window = new t_decimal_separator_selector_window(f_main_window, "Separator", wxPoint(50, 50), wxSize(250, 340));
 
 		f_main_window->do_new_project();
