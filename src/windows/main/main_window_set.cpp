@@ -73,7 +73,7 @@ void t_main_window::set_functions_to_UI(const t_mep_functions * mep_operators,
 	if (!mep_operators->get_inv_enabled(data_type))
 		cb_inv->SetValue(0);
 	
-	cb_neg->SetValue(mep_operators->get_neg());
+	cb_neg->SetValue(mep_operators->get_negate());
 	
 	cb_x2->SetValue(mep_operators->get_x2());
 	

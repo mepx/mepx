@@ -24,7 +24,7 @@ void t_main_window::get_functions_from_UI(t_mep_functions* mep_operators)
 	mep_operators->set_ceil(cb_ceil->IsChecked() && cb_ceil->IsEnabled());
 	mep_operators->set_abs(cb_abs->IsChecked() && cb_abs->IsEnabled());
 	mep_operators->set_inv(cb_inv->IsChecked() && cb_inv->IsEnabled());
-	mep_operators->set_neg(cb_neg->IsChecked() && cb_neg->IsEnabled());
+	mep_operators->set_negate(cb_neg->IsChecked() && cb_neg->IsEnabled());
 	mep_operators->set_x2(cb_x2->IsChecked() && cb_x2->IsEnabled());
 	mep_operators->set_min(cb_min->IsChecked() && cb_min->IsEnabled());
 	mep_operators->set_max(cb_max->IsChecked() && cb_max->IsEnabled());
