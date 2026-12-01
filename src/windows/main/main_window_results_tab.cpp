@@ -154,15 +154,16 @@ void t_main_window::set_results(void)
 													run_errors.mean_runtime,
 													run_errors.mean_code_length);
 			mep_engine.get_stats_ptr()->get_sttdev_error(run_errors.stddev_training,
-													  run_errors.stddev_validation,
-													  run_errors.stddev_test,
-													  run_errors.stddev_runtime,
-													  run_errors.stddev_code_length);
-			mep_engine.get_stats_ptr()->get_best_error(run_errors.best_training,
-													run_errors.best_validation,
-													run_errors.best_test,
-													run_errors.best_runtime,
-													run_errors.best_code_length);
+													run_errors.stddev_validation,
+													run_errors.stddev_test,
+													run_errors.stddev_runtime,
+													run_errors.stddev_code_length);
+
+			mep_engine.get_stats_ptr()->get_best_error(run_errors.best_training, run_errors.run_index_best_training,
+													run_errors.best_validation, run_errors.run_index_best_validation,
+													run_errors.best_test, run_errors.run_index_best_test,
+													run_errors.best_runtime, run_errors.run_index_best_time,
+													run_errors.best_code_length, run_errors.run_index_best_length);
 		}
 		else {
 			mep_engine.get_stats_ptr()->get_mean_num_incorrect(run_errors.mean_training,
@@ -688,11 +689,12 @@ void t_main_window::update_results(void)
 													  run_errors.stddev_test,
 													  run_errors.stddev_runtime,
 													  run_errors.stddev_code_length);
-			mep_engine.get_stats_ptr()->get_best_error(run_errors.best_training,
-													run_errors.best_validation,
-													run_errors.best_test,
-													run_errors.best_runtime,
-													run_errors.best_code_length);
+
+			mep_engine.get_stats_ptr()->get_best_error(run_errors.best_training, run_errors.run_index_best_training,
+				run_errors.best_validation, run_errors.run_index_best_validation,
+				run_errors.best_test, run_errors.run_index_best_test,
+				run_errors.best_runtime, run_errors.run_index_best_time,
+				run_errors.best_code_length, run_errors.run_index_best_length);
 		}
 		else {
 			mep_engine.get_stats_ptr()->get_mean_num_incorrect(run_errors.mean_training,
@@ -760,7 +762,7 @@ void t_main_window::update_results(void)
 				set_status_bar_info(current_run, current_generation);
 
 				/*
-				//					double last_average_error = mep_engine.get_average_training_error(current_run, current_generation);
+				//	double last_average_error = mep_engine.get_average_training_error(current_run, current_generation);
 				double last_best_training_error = mep_engine.get_stats_ptr()->get_best_training_error(current_run, current_generation);
 				double last_average_training_error = mep_engine.get_stats_ptr()->get_average_training_error(current_run, current_generation);
 				double validation_error = mep_engine.get_stats_ptr()->get_best_validation_error(current_run);

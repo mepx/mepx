@@ -27,6 +27,7 @@ public:
 	double mean_training, mean_validation, mean_test, mean_runtime, mean_code_length;
 	double best_training, best_validation, best_test, best_runtime;
 	int best_code_length;
+	int run_index_best_training, run_index_best_validation, run_index_best_test, run_index_best_time, run_index_best_length;
 	
 	t_mep_run_errors_array();
 	~t_mep_run_errors_array();
