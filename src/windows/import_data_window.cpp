@@ -203,7 +203,7 @@ void t_import_data_window::OnShow(wxShowEvent& event)
 	l_num_classes->Enable(false);
 	sc_num_classes->Enable(false);
 	
-	t_timer->StartOnce(300);
+	t_timer->StartOnce(1000);
 }
 // ---------------------------------------------------------------------------
 void t_import_data_window::on_timer(wxTimerEvent&)
@@ -220,7 +220,7 @@ void t_import_data_window::update_grid_data(void)
 	char list_separator, decimal_separator;
 	get_separators(list_separator, decimal_separator);
 
-	if (file_name != "")
+	if (!file_name.IsEmpty())
 		data.from_tabular_file_no_conversion(file_name.utf8_str(), list_separator, 0);
 	else
 		if (data_as_string && *data_as_string != "")
