@@ -15,6 +15,7 @@
 #include "stop_32x32.xpm"
 #include "settings_32x32.xpm"
 #include "download_32x32.xpm"
+#include "exit_32.xpm"
 
 #include "results_32.xpm"
 #include "settings_32.xpm"
@@ -78,6 +79,12 @@ void t_main_window::create_interface(void)
 	wxBitmap bmp_updates(download_32_xpm);
 	tb_update->SetBitmap(bmp_updates);
 
+	tb_exit = new wxButton(this, wxID_ANY, "Exit");
+	tb_exit->Bind(wxEVT_BUTTON, &t_main_window::on_app_exit_mi_clicked, this);
+	wxBitmap bmp_exit(exit_32_xpm);
+	tb_exit->SetBitmap(bmp_exit);
+
+
 	bs_main_toolbar = new wxBoxSizer(wxHORIZONTAL);
 	bs_main_toolbar->Add(b_start, 0, 0, 0);
 	bs_main_toolbar->Add(b_stop, 0, wxLEFT, 2);
@@ -88,6 +95,7 @@ void t_main_window::create_interface(void)
 	bs_main_toolbar->Add(b_settings, 0, wxLEFT, 2);
 	bs_main_toolbar->Add(b_about, 0, wxLEFT, 2);
 	bs_main_toolbar->Add(tb_update, 0, wxLEFT, 2);
+	bs_main_toolbar->Add(tb_exit, 0, wxLEFT, 2);
 
 	il_notebook = new wxImageList(32, 32, false, 3);
 

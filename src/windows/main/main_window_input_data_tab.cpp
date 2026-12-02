@@ -694,6 +694,7 @@ void t_main_window::disable_when_start(void)
 	b_load_project->Enable(false);
 	b_save_as_project->Enable(false);
 	b_save_project->Enable(false);
+	tb_exit->Enable(false);
 
 	w_parameters->Enable(false);
 	/*
@@ -748,12 +749,13 @@ void t_main_window::enable_when_stop(void)
 	b_load_project->Enable(true);
 	b_save_as_project->Enable(true);
 	b_save_project->Enable(true);
+	tb_exit->Enable(true);
 
 	w_parameters->Enable(true);
-	/*
+/*
 	b_load_data->Enable(true);
 	b_clear_data->Enable(true);
-	*/
+*/
 	b_save_code->Enable(true);
 	b_to_clipboard_code->Enable(true);
 	b_save_error_tables->Enable(true);
@@ -764,7 +766,7 @@ void t_main_window::enable_when_stop(void)
 	cb_simplified_code->Enable(true);
 	cb_language->Enable(true);
 
-	/*
+/*
 	b_load_training_data->Enable(true);
 	b_clear_training_data->Enable(true);
 	if (mep_engine.get_parameters_ptr()->get_problem_type() != MEP_PROBLEM_TIME_SERIE) {
@@ -799,7 +801,7 @@ void t_main_window::enable_when_stop(void)
 		b_move_test_to_training->Enable(false);
 
 	b_paste_from_clipboard_test->Enable(true);
-	*/
+*/
 	update_training_buttons();
 	update_validation_buttons();
 	update_test_buttons();

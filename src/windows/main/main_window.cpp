@@ -625,6 +625,11 @@ void t_main_window::on_settings_button_clicked(wxCommandEvent &)
 
 }
 //---------------------------------------------------------------------
+void t_main_window::on_app_exit_mi_clicked(wxCommandEvent&)
+{
+	Close();
+}
+//------------------------------------------------------------------------
 void t_main_window::on_update_button_clicked(wxCommandEvent&)
 {
 	wxURL url(wxT("http://www.mepx.org/mepx_version.txt"));

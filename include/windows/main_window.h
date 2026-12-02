@@ -126,7 +126,7 @@ private:
 	wxButton *b_save_code, *b_to_clipboard_code;
 	wxStaticText *st_code;
 
-    wxButton *b_new_project, *b_load_project, *b_save_project, *b_save_as_project, *b_about, * tb_update;
+    wxButton *b_new_project, *b_load_project, *b_save_project, *b_save_as_project, *b_about, * tb_update, *tb_exit;
 	wxStaticText *st_runs_errors;
 
 	wxBoxSizer *bs_main_toolbar;
@@ -289,6 +289,8 @@ private:
 	void on_error_measure_change_rb_clicked(wxCommandEvent& event);
 	void on_time_series_mode_change_rb_clicked(wxCommandEvent& event);
 	void on_update_button_clicked(wxCommandEvent& event);
+	void on_app_exit_mi_clicked(wxCommandEvent&);
+
 	void on_add_constant_button_clicked(wxCommandEvent& event);
 	void on_delete_constant_button_clicked(wxCommandEvent& event);
 
