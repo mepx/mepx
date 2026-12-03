@@ -13,9 +13,9 @@ t_import_data_window* f_import_data_window = NULL;
 #define TIMER_ID 1301
 // ---------------------------------------------------------------------------
 t_import_data_window::t_import_data_window(wxWindow* parent,
-														 const wxString& title,
-														 const wxPoint& pos,
-														 const wxSize& size)
+											 const wxString& title,
+											 const wxPoint& pos,
+											 const wxSize& size)
 	: wxDialog(parent, wxID_ANY, title, pos, size)
 {
 	wxIcon icon(chart_bar_16x16_xpm);
@@ -202,7 +202,10 @@ void t_import_data_window::OnShow(wxShowEvent& event)
 	cb_is_one_of_m->SetValue(0);
 	l_num_classes->Enable(false);
 	sc_num_classes->Enable(false);
-	
+
+	data.clear_data();
+	g_data->update_num_rows_cols();
+
 	t_timer->StartOnce(1000);
 }
 // ---------------------------------------------------------------------------
