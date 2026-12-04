@@ -269,7 +269,6 @@ void t_main_window::set_parameters_to_UI(const t_mep_parameters *mep_parameters)
 	tc_mutation_prob->ChangeValue(wxString() << mep_parameters->get_mutation_probability());
 	tc_crossover_prob->ChangeValue(wxString() << mep_parameters->get_crossover_probability());
 	rb_crossover_type->SetSelection(mep_parameters->get_crossover_type());
-	tc_precision->ChangeValue(wxString() << mep_parameters->get_precision());
 
 	rb_time_series_mode->SetSelection(mep_parameters->get_time_series_mode());
 

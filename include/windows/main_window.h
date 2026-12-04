@@ -133,8 +133,6 @@ private:
 
     wxTextCtrl *sc_deme_size, *sc_code_length, *sc_num_generations, *sc_tournament_size, *sc_random_seed, *sc_num_runs, *sc_num_demes, *tc_num_cores;
     wxStaticText *st_deme_size, *st_code_length, *st_num_generations, *st_tournament_size, *st_random_seed, *st_num_runs, *st_num_demes, *st_mutation_prob, *st_crossover_prob, *st_num_cores;
-	wxStaticText* st_precision;
-	wxTextCtrl* tc_precision;
 
 	wxRadioBox *rb_problem_type;
 	wxRadioBox *rb_data_type;
@@ -286,7 +284,6 @@ private:
 
 	void on_change_value_spin_ctrl(wxSpinEvent& event);
 	void on_change_param_value(wxCommandEvent& event);
-	void on_change_precision_value(wxCommandEvent& event);
 	void on_change_num_predictions_value(wxCommandEvent& event);
 	void on_problem_type_change_rb_clicked(wxCommandEvent& event);
 	void on_change_data_type_rb_clicked(wxCommandEvent& event);

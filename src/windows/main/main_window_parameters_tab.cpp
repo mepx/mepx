@@ -61,34 +61,6 @@ void t_main_window::on_change_param_value(wxCommandEvent&)
 	wxWindow::SetCursor(wxNullCursor);
 }
 //---------------------------------------------------------------------
-void t_main_window::on_change_precision_value(wxCommandEvent& event)
-{
-	double d_precision;
-	if (!is_valid_double(tc_precision->GetValue().Trim().utf8_str(), &d_precision)) {
-		wxMessageBox("Invalid number", "error");
-		tc_precision->SetFocus();
-		event.Skip();
-		return;
-	}
-	else
-		if (d_precision <= 0) {
-			wxMessageBox("Precision must be greater than 0!", "error");
-			tc_precision->SetFocus();
-			event.Skip();
-			return;
-		}
-
-	wxWindow::SetCursor(wxCURSOR_WAIT);
-
-	clear_results();
-
-	b_save_project->Enable(true);
-	//st_project_name->SetForegroundColour(wxColour(0x0000FF));
-	//st_project_name->Refresh();
-
-	wxWindow::SetCursor(wxNullCursor);
-}
-//---------------------------------------------------------------------
 void t_main_window::on_operators_probabilities_change(wxCommandEvent& event)
 {
 	wxTextCtrl* tc = (wxTextCtrl*)event.GetEventObject();

@@ -234,21 +234,6 @@ bool t_main_window::get_parameters_from_UI(t_mep_parameters *mep_parameters, cha
 			mep_parameters->set_num_generations((int)value_l);
 	}
 
-	if (!tc_precision->GetValue().Trim().ToDouble(&value_d)) {
-		strcpy(error_message, "Precision: Invalid number!");
-		tc_precision->SetFocus();
-		return false;
-	}
-	else {
-		if (value_l <= 0) {
-			strcpy(error_message, "Precision : Value must be greater than 0");
-			tc_precision->SetFocus();
-			return false;
-		}
-		else
-			mep_parameters->set_precision((int)value_d);
-	}
-
 	if (rb_data_type->GetSelection() == 1)
 		mep_parameters->set_data_type(MEP_DATA_LONG_LONG);
 	else
