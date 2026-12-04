@@ -549,7 +549,7 @@ void t_main_window::on_save_data_button_clicked(wxCommandEvent&)
 	fname.Assign(fd_save_data.GetPath());
 
 	wxString ext = fname.GetExt();
-	if (ext == "") {
+	if (ext.IsEmpty()) {
 		fname.SetExt("txt");
 		ext = "txt";
 	}
@@ -589,7 +589,7 @@ void t_main_window::on_save_all_data_button_clicked(wxCommandEvent&)
 	fname.Assign(fd_save_data.GetPath());
 
 	wxString ext = fname.GetExt();
-	if (ext == "") {
+	if (ext.IsEmpty()) {
 		fname.SetExt("txt");
 		ext = "txt";
 	}

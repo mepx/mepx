@@ -67,7 +67,7 @@ void t_main_window::on_find_symbol_button_clicked(wxCommandEvent&)
 		break;
 	}
 	if (_data_type == MEP_DATA_DOUBLE) {// double
-		if (s_find_what == "") {
+		if (s_find_what.IsEmpty()) {
 			wxMessageBox("<<find what>> cannot be empty", "Error");
 			return;
 		}
@@ -200,12 +200,12 @@ void t_main_window::on_replace_symbol_button_clicked(wxCommandEvent&)
 			break;
 		}
 		if (_data_type == MEP_DATA_DOUBLE) {// double
-			if (s_find_what == "") {
+			if (s_find_what.IsEmpty()) {
 				wxMessageBox("<<find what>> cannot be empty", "Error");
 				return;
 			}
 
-			if (s_replace_with == "") {
+			if (s_replace_with.IsEmpty()) {
 				wxMessageBox("<<replace with>> cannot be empty", "Error");
 				return;
 			}

@@ -87,7 +87,7 @@ void t_main_window::on_close_window_clicked(wxCloseEvent& event)
 			if (!s_project_name) {
 				wxString wx_file_name = get_project_filename_to_save();
 				const char * fname = wx_file_name.utf8_str();
-				if (wx_file_name != "" && do_save_project(fname)) {
+				if (!wx_file_name.IsEmpty() && do_save_project(fname)) {
 					s_project_name = new char[strlen(fname) + 1];
 					strcpy(s_project_name, fname);
 				}
@@ -135,7 +135,7 @@ void t_main_window::on_save_project_button_clicked(wxCommandEvent &)
 	if (!s_project_name) {
 		wxString wx_file_name = get_project_filename_to_save();
 		const char * fname = wx_file_name.utf8_str();
-		if (wx_file_name != "" && do_save_project(fname)) {
+		if (!wx_file_name.IsEmpty() && do_save_project(fname)) {
 			s_project_name = new char[strlen(fname) + 1];
 			strcpy(s_project_name, fname);
 
@@ -167,7 +167,7 @@ wxString t_main_window::get_project_filename_to_save(void)
 	fname.Assign(fd_save_project.GetPath());
 
 	wxString ext = fname.GetExt();
-	if (ext == "") {
+	if (ext.IsEmpty()) {
 		fname.SetExt("xml");
 		//ext = "xml";
 	}
@@ -215,7 +215,7 @@ void t_main_window::on_save_as_project_button_clicked(wxCommandEvent &)
 	wxString wx_file_name = get_project_filename_to_save();
 	const char * fname = wx_file_name.utf8_str();
 
-	if (wx_file_name != "" && do_save_project(fname)) {
+	if (!wx_file_name.IsEmpty() && do_save_project(fname)) {
 		//project_name = wx_file_name;
 		if (s_project_name)
 			delete[] s_project_name;
@@ -237,7 +237,7 @@ void t_main_window::on_load_project_button_clicked(wxCommandEvent &)
 			if (!s_project_name) {
 				wxString wx_file_name = get_project_filename_to_save();
 				const char * fname = wx_file_name.utf8_str();
-				if (!(wx_file_name != "" && do_save_project(fname)))
+				if (!(!wx_file_name.IsEmpty() && do_save_project(fname)))
 					return;
 			}
 			else
@@ -367,7 +367,7 @@ void t_main_window::on_new_project_button_clicked(wxCommandEvent &)
 				if (!s_project_name) {
 					wxString wx_file_name = get_project_filename_to_save();
 					const char* fname = wx_file_name.utf8_str();
-					if (wx_file_name != "" && do_save_project(fname)) {
+					if (!wx_file_name.IsEmpty() && do_save_project(fname)) {
 						//project_name = wx_file_name;
 						s_project_name = new char[strlen(fname) + 1];
 						strcpy(s_project_name, fname);

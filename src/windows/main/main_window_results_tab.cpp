@@ -70,7 +70,7 @@ void t_main_window::on_save_code_button_clicked(wxCommandEvent&)
 	fname.Assign(fd_save_code->GetPath());
 
 	wxString ext = fname.GetExt();
-	if (ext == "") {
+	if (ext.IsEmpty()) {
 		switch (cb_language->GetSelection()) {
 		case MEP_CPP_CODE:
 		case MEP_CPP_INFIX_CODE:
@@ -242,7 +242,7 @@ void t_main_window::on_save_errors_button_clicked(wxCommandEvent&)
 	fname.Assign(fd_save_errors.GetPath());
 
 	wxString ext = fname.GetExt();
-	if (ext == "") {
+	if (ext.IsEmpty()) {
 		fname.SetExt("csv");
 		ext = "csv";
 	}
@@ -288,7 +288,7 @@ void t_main_window::on_save_stats_button_clicked(wxCommandEvent&)
 	fname.Assign(fd_save_stats.GetPath());
 
 	wxString ext = fname.GetExt();
-	if (ext == "") {
+	if (ext.IsEmpty()) {
 		fname.SetExt("csv");
 		ext = "csv";
 	}

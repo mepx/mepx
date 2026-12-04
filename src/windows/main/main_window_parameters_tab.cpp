@@ -61,6 +61,19 @@ void t_main_window::on_change_param_value(wxCommandEvent&)
 	wxWindow::SetCursor(wxNullCursor);
 }
 //---------------------------------------------------------------------
+void t_main_window::on_change_precision_value(wxCommandEvent&)
+{
+	wxWindow::SetCursor(wxCURSOR_WAIT);
+
+	clear_results();
+
+	b_save_project->Enable(true);
+	//st_project_name->SetForegroundColour(wxColour(0x0000FF));
+	//st_project_name->Refresh();
+
+	wxWindow::SetCursor(wxNullCursor);
+}
+//---------------------------------------------------------------------
 void t_main_window::on_change_num_predictions_value(wxCommandEvent&)
 {
 	wxWindow::SetCursor(wxCURSOR_WAIT);
@@ -245,25 +258,26 @@ void t_main_window::on_use_constants_clicked(wxCommandEvent&)
 void t_main_window::on_add_constant_button_clicked(wxCommandEvent&)
 {
 	wxString text = wxGetTextFromUser("input value", "input", "", this);
-	if (text != "") {
-		double d_value;
-		if (!is_valid_double(text.utf8_str(), &d_value)) {
-			wxMessageBox("Invalid number", "error");
-			return;
-		}
+	if (text.IsEmpty())
+		return;
 
-		lv_constants->AppendAndEnsureVisible(text);
-
-		wxWindow::SetCursor(wxCURSOR_WAIT);
-
-		clear_results();
-
-		b_save_project->Enable(true);
-		//st_project_name->SetForegroundColour(wxColour(0x0000FF));
-		//st_project_name->Refresh();
-
-		wxWindow::SetCursor(wxNullCursor);
+	double d_value;
+	if (!is_valid_double(text.utf8_str(), &d_value)) {
+		wxMessageBox("Invalid number", "error");
+		return;
 	}
+
+	lv_constants->AppendAndEnsureVisible(text);
+
+	wxWindow::SetCursor(wxCURSOR_WAIT);
+
+	clear_results();
+
+	b_save_project->Enable(true);
+	//st_project_name->SetForegroundColour(wxColour(0x0000FF));
+	//st_project_name->Refresh();
+
+	wxWindow::SetCursor(wxNullCursor);
 }
 //---------------------------------------------------------------------
 void t_main_window::on_delete_constant_button_clicked(wxCommandEvent&)
@@ -297,12 +311,12 @@ void t_main_window::on_operators_probabilities_change(wxFocusEvent& event)
 	wxString s_operators_probability = tc_operators_probability->GetValue().Trim();
 	wxString s_variables_probability = tc_variables_probability->GetValue().Trim();
 
-	if (s_operators_probability == "") {
+	if (s_operators_probability.IsEmpty()) {
 		tc_operators_probability->SetValue("0");
 		s_operators_probability = "0";
 	}
 
-	if (s_variables_probability == "") {
+	if (s_variables_probability.IsEmpty()) {
 		tc_variables_probability->SetValue("0");
 		s_variables_probability = "0";
 	}

@@ -269,6 +269,10 @@ void t_main_window::create_params_ui(void)
 	sc_num_generations = new wxTextCtrl(sbs_parameters->GetStaticBox(), -1, "100");
 	sc_num_generations->Bind(wxEVT_TEXT, &t_main_window::on_change_param_value, this);
 
+	st_precision = new wxStaticText(sbs_parameters->GetStaticBox(), -1, "Precision");
+	tc_precision = new wxTextCtrl(sbs_parameters->GetStaticBox(), -1, "0.0000001");
+	tc_precision->Bind(wxEVT_TEXT, &t_main_window::on_change_precision_value, this);
+
 	sbs_parameters->Add(st_num_demes, 0, wxTOP, 3);
 	sbs_parameters->Add(sc_num_demes, 0, wxEXPAND, 0);
 	sbs_parameters->Add(st_deme_size, 0, wxTOP, 3);
@@ -289,6 +293,9 @@ void t_main_window::create_params_ui(void)
 
 	sbs_parameters->Add(st_num_generations, 0, wxTOP, 3);
 	sbs_parameters->Add(sc_num_generations, 0, wxBOTTOM|wxEXPAND, 5);
+
+	sbs_parameters->Add(st_precision, 0, wxTOP, 3);
+	sbs_parameters->Add(tc_precision, 0, wxBOTTOM|wxEXPAND, 5);
 
 	// constants
 	wxStaticBoxSizer* sbs_constants = new wxStaticBoxSizer(wxVERTICAL, w_parameters, "Constants");
