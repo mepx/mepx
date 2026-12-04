@@ -61,8 +61,23 @@ void t_main_window::on_change_param_value(wxCommandEvent&)
 	wxWindow::SetCursor(wxNullCursor);
 }
 //---------------------------------------------------------------------
-void t_main_window::on_change_precision_value(wxCommandEvent&)
+void t_main_window::on_change_precision_value(wxCommandEvent& event)
 {
+	double d_precision;
+	if (!is_valid_double(tc_precision->GetValue().Trim().utf8_str(), &d_precision)) {
+		wxMessageBox("Invalid number", "error");
+		tc_precision->SetFocus();
+		event.Skip();
+		return;
+	}
+	else
+		if (d_precision <= 0) {
+			wxMessageBox("Precision must be greater than 0!", "error");
+			tc_precision->SetFocus();
+			event.Skip();
+			return;
+		}
+
 	wxWindow::SetCursor(wxCURSOR_WAIT);
 
 	clear_results();
@@ -74,6 +89,36 @@ void t_main_window::on_change_precision_value(wxCommandEvent&)
 	wxWindow::SetCursor(wxNullCursor);
 }
 //---------------------------------------------------------------------
+void t_main_window::on_operators_probabilities_change(wxCommandEvent& event)
+{
+	wxTextCtrl* tc = (wxTextCtrl*)event.GetEventObject();
+	double d_precision;
+	if (!is_valid_double(tc->GetValue().Trim().utf8_str(), &d_precision)) {
+		wxMessageBox("Invalid number", "error");
+		tc->SetFocus();
+		event.Skip();
+		return;
+	}
+	else
+		if (d_precision < 0 || d_precision > 1) {
+			wxMessageBox("Probability must be between 0 and 1!", "error");
+			tc->SetFocus();
+			event.Skip();
+			return;
+		}
+
+	wxWindow::SetCursor(wxCURSOR_WAIT);
+
+	clear_results();
+
+	b_save_project->Enable(true);
+	//st_project_name->SetForegroundColour(wxColour(0x0000FF));
+	//st_project_name->Refresh();
+
+	wxWindow::SetCursor(wxNullCursor);
+}
+//---------------------------------------------------------------------
+
 void t_main_window::on_change_num_predictions_value(wxCommandEvent&)
 {
 	wxWindow::SetCursor(wxCURSOR_WAIT);
@@ -85,7 +130,6 @@ void t_main_window::on_change_num_predictions_value(wxCommandEvent&)
 	wxWindow::SetCursor(wxNullCursor);
 }
 //---------------------------------------------------------------------
-
 void t_main_window::do_problem_type_changed(void)
 {
 	// error measurement
@@ -225,7 +269,7 @@ void t_main_window::on_constants_type_change(wxCommandEvent&)
 
 	mep_engine.get_constants_ptr()->set_constants_type(rb_constants_type->GetSelection());
 
-	set_enable_constants(mep_engine.get_parameters_ptr()->get_constants_probability(), mep_engine.get_constants_ptr());
+	set_enable_constants(mep_engine.get_constants_ptr());
 
 	clear_results();
 
@@ -282,19 +326,19 @@ void t_main_window::on_add_constant_button_clicked(wxCommandEvent&)
 //---------------------------------------------------------------------
 void t_main_window::on_delete_constant_button_clicked(wxCommandEvent&)
 {
-	if (lv_constants->GetSelection() != wxNOT_FOUND) {
-		lv_constants->Delete(lv_constants->GetSelection());
+	if (lv_constants->GetSelection() == wxNOT_FOUND)
+		return;
+	lv_constants->Delete(lv_constants->GetSelection());
 
-		wxWindow::SetCursor(wxCURSOR_WAIT);
+	wxWindow::SetCursor(wxCURSOR_WAIT);
 
-		clear_results();
+	clear_results();
 
-		b_save_project->Enable(true);
-		//st_project_name->SetForegroundColour(wxColour(0x0000FF));
-		//st_project_name->Refresh();
+	b_save_project->Enable(true);
+	//st_project_name->SetForegroundColour(wxColour(0x0000FF));
+	//st_project_name->Refresh();
 
-		wxWindow::SetCursor(wxNullCursor);
-	}
+	wxWindow::SetCursor(wxNullCursor);
 }
 //---------------------------------------------------------------------
 void t_main_window::on_change_selected_constants(wxCommandEvent&)
@@ -306,7 +350,8 @@ void t_main_window::on_change_selected_constants(wxCommandEvent&)
 
 }
 //---------------------------------------------------------------------
-void t_main_window::on_operators_probabilities_change(wxFocusEvent& event)
+/*
+void t_main_window::on_operators_probabilities_change(wxCommandEvent& event)
 {
 	wxString s_operators_probability = tc_operators_probability->GetValue().Trim();
 	wxString s_variables_probability = tc_variables_probability->GetValue().Trim();
@@ -320,17 +365,17 @@ void t_main_window::on_operators_probabilities_change(wxFocusEvent& event)
 		tc_variables_probability->SetValue("0");
 		s_variables_probability = "0";
 	}
-
+	// operators probabilities
 	double d_operators_probability;
 	if (!is_valid_double(s_operators_probability.utf8_str(), &d_operators_probability)) {
-		wxMessageBox("Invalid number", "error");
+		wxMessageBox("Invalid number!", "error");
 		tc_operators_probability->SetFocus();
 		event.Skip();
 		return;
 	}
 
 	if (d_operators_probability < 0 || d_operators_probability > 1) {
-		wxMessageBox("Invalid number", "error");
+		wxMessageBox("Invalid number! Must be between 0 and 1.", "error");
 		tc_operators_probability->SetFocus();
 		event.Skip();
 		return;
@@ -350,7 +395,7 @@ void t_main_window::on_operators_probabilities_change(wxFocusEvent& event)
 		event.Skip();
 		return;
 	}
-
+	// sum them
 	if (d_variables_probability + d_operators_probability > 1) {
 		wxMessageBox("Operators proabilities + Variables probabilities must be less or equal to 1", "error");
 		event.Skip();
@@ -369,6 +414,7 @@ void t_main_window::on_operators_probabilities_change(wxFocusEvent& event)
 	event.Skip();
 }
 //---------------------------------------------------------------------
+*/
 void t_main_window::on_time_series_mode_change_rb_clicked(wxCommandEvent& )
 {
 	tc_num_predictions->Enable(rb_time_series_mode->GetSelection() == MEP_TIME_SERIES_PREDICTION);

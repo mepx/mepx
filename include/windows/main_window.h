@@ -146,7 +146,7 @@ private:
 	wxCheckBox *cb_use_validation_set;
 
 	wxStaticText *st_num_constants;
-	wxTextCtrl *sc_num_constants;
+	wxTextCtrl *tc_num_constants;
 
 	wxRadioBox *rb_constants_type;
 	wxTextCtrl *tc_min_interval_constants, *tc_max_interval_constants;
@@ -328,7 +328,7 @@ private:
 
 	void on_change_selected_constants(wxCommandEvent& event);
 
-	void on_operators_probabilities_change(wxFocusEvent& event);
+	void on_operators_probabilities_change(wxCommandEvent& event);
 
 	void on_simplified_code_clicked(wxCommandEvent &);
 
@@ -391,7 +391,7 @@ private:
 
 	bool get_constants_from_UI(t_mep_constants* mep_constants, char* error_message, char data_type);
 	void set_constants_to_UI(double constants_probability, const t_mep_constants* mep_constants, char data_type);
-	void set_enable_constants(double constants_probability, const t_mep_constants* mep_constants);
+	void set_enable_constants(const t_mep_constants* mep_constants);
 	void update_results(void);
 
 	void update_results_buttons(void);

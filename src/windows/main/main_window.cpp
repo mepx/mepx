@@ -477,6 +477,12 @@ bool t_main_window::validate_project(char * error_message)
 		tc_operators_probability->SetFocus();
 		return false;
 	}
+	else
+		if (d_operators_probability < 0 || d_operators_probability > 1) {
+			strcpy(error_message, "Probability must be between 0 and 1!");
+			tc_operators_probability->SetFocus();
+			return false;
+		}
 
 
 	wxString s_variables_probability = tc_variables_probability->GetValue().Trim();
@@ -486,14 +492,32 @@ bool t_main_window::validate_project(char * error_message)
 		tc_variables_probability->SetFocus();
 		return false;
 	}
+	else
+		if (d_variables_probability < 0 || d_variables_probability > 1) {
+			strcpy(error_message, "Probability must be between 0 and 1!");
+			tc_variables_probability->SetFocus();
+			return false;
+		}
 
-	if (d_variables_probability + d_operators_probability > 1) {
-		strcpy(error_message, "Operators probabilities + Variables probabilities must be less or equal to 1");
+	wxString s_constants_probability = tc_constants_probability->GetValue().Trim();
+	double d_constants_probability;
+	if (!is_valid_double(s_constants_probability.utf8_str(), &d_constants_probability)) {
+		strcpy(error_message, "Invalid number");
+		tc_constants_probability->SetFocus();
 		return false;
 	}
+	else
+		if (d_constants_probability < 0 || d_constants_probability > 1) {
+			strcpy(error_message, "Probability must be between 0 and 1!");
+			tc_constants_probability->SetFocus();
+			return false;
+		}
 
-	double d_constants_probability = 1 - d_variables_probability - d_operators_probability;
-	tc_constants_probability->SetValue(wxString() << d_constants_probability);
+
+	if (d_variables_probability + d_operators_probability + d_constants_probability != 1) {
+		strcpy(error_message, "Operators probabilities + Variables probabilities + Constants probabilities must be less or equal to 1");
+		return false;
+	}
 
 	//char error_message[1000];
 	get_functions_from_UI(mep_engine.get_functions_ptr());

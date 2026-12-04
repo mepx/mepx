@@ -244,18 +244,18 @@ void t_main_window::create_params_ui(void)
 															  "Probabilities");
 
 	st_operators_probability = new wxStaticText(bs_probabilities->GetStaticBox(), -1, "Functions");
-	tc_operators_probability = new wxTextCtrl(bs_probabilities->GetStaticBox(), -1, "0.9");
-	tc_operators_probability->Bind(wxEVT_KILL_FOCUS, &t_main_window::on_operators_probabilities_change, this);
+	tc_operators_probability = new wxTextCtrl(bs_probabilities->GetStaticBox(), -1, "0.5");
+	tc_operators_probability->Bind(wxEVT_TEXT, &t_main_window::on_operators_probabilities_change, this);
 	tc_operators_probability->SetToolTip("Sum of Functions, Variables and Constants probabilities must be 1.");
 
 	st_variables_probability = new wxStaticText(bs_probabilities->GetStaticBox(), -1, "Variables");
-	tc_variables_probability = new wxTextCtrl(bs_probabilities->GetStaticBox(), -1, "0.9");
-	tc_variables_probability->Bind(wxEVT_KILL_FOCUS, &t_main_window::on_operators_probabilities_change, this);
+	tc_variables_probability = new wxTextCtrl(bs_probabilities->GetStaticBox(), -1, "0.4");
+	tc_variables_probability->Bind(wxEVT_TEXT, &t_main_window::on_operators_probabilities_change, this);
 	tc_variables_probability->SetToolTip("Sum of Functions, Variables and Constants probabilities must be 1.");
 
 	st_constants_probability = new wxStaticText(bs_probabilities->GetStaticBox(), -1, "Constants");
-	tc_constants_probability = new wxTextCtrl(bs_probabilities->GetStaticBox(), -1, "0.9");
-	tc_constants_probability->SetEditable(false);
+	tc_constants_probability = new wxTextCtrl(bs_probabilities->GetStaticBox(), -1, "0.1");
+	tc_variables_probability->Bind(wxEVT_TEXT, &t_main_window::on_operators_probabilities_change, this);
 	tc_constants_probability->SetToolTip("Sum of Functions, Variables and Constants probabilities must be 1.");
 
 	bs_probabilities->Add(st_operators_probability, 0, wxTOP, 3);
@@ -333,8 +333,8 @@ void t_main_window::create_params_ui(void)
 																		 "Automatically generated constants");
 
 	st_num_constants = new wxStaticText(sbs_automatically_constants->GetStaticBox(), -1, "Number of constants");
-	sc_num_constants = new wxTextCtrl(sbs_automatically_constants->GetStaticBox(), -1, "1");
-	sc_num_constants->Bind(wxEVT_TEXT, &t_main_window::on_change_param_value, this);
+	tc_num_constants = new wxTextCtrl(sbs_automatically_constants->GetStaticBox(), -1, "1");
+	tc_num_constants->Bind(wxEVT_TEXT, &t_main_window::on_change_param_value, this);
 
 	st_min_interval_constants = new wxStaticText(sbs_automatically_constants->GetStaticBox(), -1, "Min initial interval");
 	tc_min_interval_constants = new wxTextCtrl(sbs_automatically_constants->GetStaticBox(), -1, "-10");
@@ -356,7 +356,7 @@ void t_main_window::create_params_ui(void)
 	tc_stddev->SetToolTip("Maximum value that is added or subtracted to/from a constant during evolution");
 	
 	sbs_automatically_constants->Add(st_num_constants, 0, wxTOP, 5);
-	sbs_automatically_constants->Add(sc_num_constants, 0, wxEXPAND, 0);
+	sbs_automatically_constants->Add(tc_num_constants, 0, wxEXPAND, 0);
 
 	sbs_automatically_constants->Add(st_min_interval_constants, 0, wxTOP, 5);
 	sbs_automatically_constants->Add(tc_min_interval_constants, 0, wxEXPAND, 0);

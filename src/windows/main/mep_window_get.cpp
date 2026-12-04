@@ -56,15 +56,15 @@ bool t_main_window::get_constants_from_UI(t_mep_constants* mep_constants,
 	
 	mep_constants->init();
 
-	if (!sc_num_constants->GetValue().Trim().ToLong(&value_l)) {
+	if (!tc_num_constants->GetValue().Trim().ToLong(&value_l)) {
 		strcpy(error_message, "Num. constants : Invalid number!");
-		sc_num_constants->SetFocus();
+		tc_num_constants->SetFocus();
 		return false;
 	}
 	else {
 		if (value_l < 0) {
 			strcpy(error_message, "Num. constants : Value must be greater or equal to 0");
-			sc_num_constants->SetFocus();
+			tc_num_constants->SetFocus();
 			return false;
 		}
 		else
