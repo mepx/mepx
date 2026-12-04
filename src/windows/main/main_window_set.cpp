@@ -225,8 +225,7 @@ void t_main_window::set_enable_constants(const t_mep_constants* mep_constants)
 	}
 }
 //------------------------------------------------------------------------------
-void t_main_window::set_constants_to_UI(double constants_probability,
-										const t_mep_constants* mep_constants,
+void t_main_window::set_constants_to_UI(const t_mep_constants* mep_constants,
 										char data_type)
 {
 	tc_num_constants->ChangeValue(wxString() << mep_constants->get_num_automatic_constants());

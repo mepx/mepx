@@ -298,8 +298,7 @@ bool t_main_window::load_project(void)
 	set_functions_to_UI(mep_engine.get_functions_ptr(),
 						mep_engine.get_parameters_ptr()->get_data_type());
 	set_parameters_to_UI(mep_engine.get_parameters_ptr());
-	set_constants_to_UI(mep_engine.get_parameters_ptr()->get_constants_probability(),
-						mep_engine.get_constants_ptr(),
+	set_constants_to_UI(mep_engine.get_constants_ptr(),
 						mep_engine.get_parameters_ptr()->get_data_type());
 	//set_interface_settings(&mepx_interface_settings);
 	g_training_data->num_outputs = mep_engine.get_parameters_ptr()->get_num_outputs();
@@ -408,8 +407,7 @@ void t_main_window::do_new_project(void)
 	set_functions_to_UI(mep_engine.get_functions_ptr(), mep_engine.get_parameters_ptr()->get_data_type());
 	//	set_enable_operators();
 	set_parameters_to_UI(mep_engine.get_parameters_ptr());
-	set_constants_to_UI(mep_engine.get_parameters_ptr()->get_constants_probability(),
-						mep_engine.get_constants_ptr(),
+	set_constants_to_UI(mep_engine.get_constants_ptr(),
 						mep_engine.get_parameters_ptr()->get_data_type());
 
 	mepx_settings.target_output_chart_options.init();

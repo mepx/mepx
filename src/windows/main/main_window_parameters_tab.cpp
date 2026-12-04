@@ -286,8 +286,7 @@ void t_main_window::on_use_constants_clicked(wxCommandEvent&)
 
 	mep_engine.get_constants_ptr()->set_constants_type(rb_constants_type->GetSelection());
 
-	set_constants_to_UI(mep_engine.get_parameters_ptr()->get_constants_probability(),
-						mep_engine.get_constants_ptr(),
+	set_constants_to_UI(mep_engine.get_constants_ptr(),
 						mep_engine.get_parameters_ptr()->get_data_type());
 
 	clear_results();

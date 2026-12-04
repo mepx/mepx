@@ -349,7 +349,7 @@ private:
 	void on_use_columns_clicked(wxCommandEvent& event);
 	void on_rename_column_clicked(wxCommandEvent& event);
 
-	void on_training_col_move(wxGridEvent& event);
+	//void on_training_col_move(wxGridEvent& event);
     
 	wxMenuItem *mi_use_column, *mi_rename_column;
 
@@ -390,7 +390,7 @@ private:
 	void get_interface_layout(t_mepx_interface_layout* p);
 
 	bool get_constants_from_UI(t_mep_constants* mep_constants, char* error_message, char data_type);
-	void set_constants_to_UI(double constants_probability, const t_mep_constants* mep_constants, char data_type);
+	void set_constants_to_UI(const t_mep_constants* mep_constants, char data_type);
 	void set_enable_constants(const t_mep_constants* mep_constants);
 	void update_results(void);
 
